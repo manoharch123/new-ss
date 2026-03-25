@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Form Example</title>
+
+    <!-- AngularJS Library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        .error {
+            color: red;
+        }
+        input.ng-invalid.ng-touched {
+            border-color: red;
+        }
+        input.ng-valid.ng-touched {
+            border-color: green;
+        }
+    </style>
+</head>
+<body ng-controller="myController">
+
+    <!-- (a) Student Name Input -->
+    <h2>Student Greeting</h2>
+
+    <input type="text" ng-model="studentName" placeholder="Enter your name">
+
+    <p>Hello {{ studentName }}! Welcome 🎉</p>
+
+    <hr>
+
+    <!-- (b) Email Validation Form -->
+    <h2>Email Validation Form</h2>
+
+    <form name="myForm" novalidate>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" ng-model="email" required>
+
+        <!-- Error Messages -->
+        <p class="error" ng-show="myForm.email.$touched && myForm.email.$invalid">
+            <span ng-show="myForm.email.$error.required">Email is required.</span>
+            <span ng-show="myForm.email.$error.email">Invalid email format.</span>
+        </p>
+
+        <br>
+        <button ng-disabled="myForm.$invalid">Submit</button>
+
+    </form>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myController", function($scope) {
+            // No extra logic needed, Angular handles binding
+        });
+    </script>
+
+</body>
+</html>
